@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Alex Segal — software engineering graduate in northern Israel, focusing on embedded software, system testing and hardware integration. Selected projects and professional background.">
+  <meta name="theme-color" content="#102322">
+  <title>Alex Segal | Embedded Software Portfolio</title>
+  <style>
+    :root {
+      --ink:#172725; --muted:#53635e; --paper:#f6f8f5; --white:#fff; --line:#dbe3de;
+      --forest:#102c29; --deep:#102322; --mint:#a5e9c8; --accent:#126c50; --light:#e9f7ef;
+      --max:1136px; --radius:20px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper); }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible, summary:focus-visible { outline:3px solid #328e65; outline-offset:4px; border-radius:3px; }
+    a:not(.btn):not(.brand):hover { text-decoration:underline; text-underline-offset:4px; }
+    svg { display:block; max-width:100%; }
+    .wrap { width:min(var(--max),calc(100% - 64px)); margin-inline:auto; }
+    .skip { position:absolute; z-index:100; top:8px; left:-999px; padding:12px 18px; background:white; color:var(--ink); }
+    .skip:focus { left:8px; }
+    .top { background:var(--deep); color:#eef6f1; }
+    header { padding:21px 0; border-bottom:1px solid #294341; }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:760; font-size:17px; letter-spacing:-.02em; }
+    .monogram { display:grid; place-items:center; width:43px; height:43px; border:1px solid #3c6358; border-radius:12px; background:#193b35; color:var(--mint); font:700 17px/1 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .nav-links { display:flex; align-items:center; justify-content:flex-end; gap:28px; flex-wrap:wrap; font-size:14px; font-weight:650; }
+    .nav-links a { color:#c7d6d0; padding:7px 0; }
+    .nav-links a:hover { color:#fff; }
+    .hero { display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:48px; padding:90px 0 84px; }
+    .eyebrow { display:flex; align-items:center; gap:9px; color:var(--accent); font:700 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.095em; text-transform:uppercase; margin:0 0 16px; }
+    .top .eyebrow { color:var(--mint); }
+    .dot { display:inline-block;width:8px;height:8px;border-radius:100%;background:currentColor; flex:0 0 auto; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-size:clamp(45px,5.4vw,68px); line-height:1.06; letter-spacing:-.06em; margin-bottom:6px; max-width:670px; font-weight:790; }
+    .hero h1 small { display:block; color:var(--mint); font-size:.68em; line-height:1.18; letter-spacing:-.045em; margin-top:9px; }
+    .intro { color:#cadad3; font-size:18px; max-width:620px; margin:24px 0 26px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:12px 18px; border-radius:10px; min-height:48px; font-size:15px; font-weight:750; transition:background .2s,color .2s; }
+    .btn.primary { background:var(--mint); color:#102b21; border:1px solid var(--mint); }
+    .btn.primary:hover { background:#c4f5dc; }
+    .btn.secondary { color:#eff8f2; border:1px solid #58776d; background:transparent; }
+    .btn.secondary:hover { background:#27483d; }
+    .btn:focus-visible { outline-color:#77e8ac; }
+    .location { display:flex; align-items:center; gap:7px; color:#c0d0c7; font-size:14px; margin:20px 0 0; }
+    .location svg { width:15px;height:15px;color:var(--mint); }
+    .tech-panel { padding:24px; border:1px solid #3e6257; background:#172f2a; border-radius:var(--radius); box-shadow:0 22px 60px #060f0d55; min-width:0; }
+    .panel-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:27px; font:600 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; color:#c3d8cb; letter-spacing:.05em; text-transform:uppercase; }
+    .lights { display:flex; gap:6px; }
+    .lights span {width:7px;height:7px;border-radius:50%;background:#a7cbba;}
+    .lights span:nth-child(2){background:#527d6c;} .lights span:nth-child(3){background:#325b4d;}
+    .diagram { width:100%; height:auto; color:var(--mint); }
+    .panel-caption { margin:22px 0 0; color:#c3d8cb; font-size:13px; text-align:center; }
+    .fact-strip { background:#eaf1eb; border-bottom:1px solid var(--line); }
+    .facts { display:grid; grid-template-columns:repeat(3,1fr); padding:25px 0; }
+    .fact { padding:7px 24px; border-left:1px solid #c9d8ce; }
+    .fact:first-child { padding-left:0; border:0; }
+    .fact strong { display:block; color:var(--forest); font-size:17px; line-height:1.4; }
+    .fact span { display:block; color:var(--muted); font-size:13px; margin-top:1px; }
+    main section { padding:80px 0; scroll-margin-top:8px; }
+    main section+section { border-top:1px solid var(--line); }
+    h2 { color:var(--forest); font-size:clamp(32px,4vw,44px); line-height:1.16; letter-spacing:-.045em; margin-bottom:13px; }
+    .section-desc { color:var(--muted); max-width:730px; margin-bottom:30px; font-size:17px; }
+    h3 { line-height:1.24; font-weight:750; letter-spacing:-.025em; }
+    .feature { display:grid; grid-template-columns:1.12fr .88fr; border:1px solid #bbd0c5; border-radius:var(--radius); background:var(--white); overflow:hidden; }
+    .feature-copy { padding:32px; }
+    .badge { display:inline-flex; align-items:center; gap:6px; font:700 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; background:var(--light); color:#185f46; border:1px solid #c3e0cc; padding:5px 9px; border-radius:6px; letter-spacing:.03em; text-transform:uppercase; margin-bottom:16px; }
+    .feature h3 { font-size:31px; margin-bottom:11px; }
+    .feature p {color:var(--muted);margin-bottom:16px;}
+    .checks { list-style:none; padding:0; margin:18px 0; }
+    .checks li { display:flex; align-items:baseline; gap:9px; margin-bottom:8px; font-size:14px; }
+    .checks li:before { content:"✓";color:var(--accent);font-weight:800; }
+    .feature .note { padding-left:11px; border-left:3px solid #c3d0c8; font-size:12.5px; line-height:1.6; margin:18px 0; }
+    .feature-art { padding:27px; background:#e9f1ea; display:flex; flex-direction:column; justify-content:center; align-items:center; min-width:0; border-left:1px solid #d0ded4; }
+    .feature-art svg { width:100%; max-width:410px; }
+    .feature-art p { text-align:center; color:#426057; font-size:12px; margin:13px 0 0; font-weight:600; }
+    .tags { display:flex; gap:7px; flex-wrap:wrap; list-style:none; padding:0; margin:15px 0 20px; }
+    .tags li { font:600 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; color:#35534b; background:#edf4ef; border:1px solid #d7e4dc; padding:5px 9px; border-radius:5px; }
+    .text-link { display:inline-flex; align-items:center; gap:7px; color:var(--accent); font-weight:760; font-size:14px; margin-right:18px; margin-top:4px; min-height:28px; }
+    .text-link .arrow { font-size:19px; line-height:1; }
+    .projects { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
+    .card { display:flex; flex-direction:column; padding:25px; border:1px solid var(--line); background:var(--white); border-radius:var(--radius); min-width:0; }
+    .card-number { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; font:700 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.05em; color:var(--muted); }
+    .project-icon { display:grid; place-items:center; width:42px; height:42px; background:#e8f3eb; color:#126c50; border:1px solid #d0e3d7; border-radius:9px; font-size:18px; }
+    .card h3 { font-size:24px; margin-bottom:7px; }
+    .card p { color:var(--muted); font-size:14px; flex:1; margin-bottom:4px; }
+    .card p.role { font-weight:700; color:#2e5e49; font-size:12px; margin:8px 0 0; flex:0; }
+    .card .tags { margin-top:13px; }
+    .split { display:grid; grid-template-columns:1.08fr .92fr; gap:36px; align-items:start; }
+    .experience { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:28px; }
+    .experience h3 { font-size:23px; margin-bottom:6px; }
+    .date { display:inline-block; color:var(--accent); font:700 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.02em; margin-bottom:12px; }
+    .experience p,.experience li { color:var(--muted); font-size:15px; }
+    .experience ul { padding-left:19px; margin:17px 0 0;}
+    .experience li {margin:7px 0;}
+    .experience li::marker { color:var(--accent); }
+    .skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .skill { padding:18px 17px; border:1px solid var(--line); background:#fff; border-radius:13px; }
+    .skill h3 {font-size:15px;margin-bottom:5px;}
+    .skill p {font-size:13px;color:var(--muted);margin:0;}
+    .education { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .edu { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:27px; }
+    .edu h3 {font-size:21px;margin-bottom:6px;}
+    .edu p {color:var(--muted);font-size:15px;margin:0;}
+    .closing { background:var(--forest); color:#eef7f2; padding:54px 0; }
+    .contact { display:flex; justify-content:space-between; align-items:center; gap:28px; }
+    .closing h2 { color:white;margin-bottom:13px; }
+    .closing p { color:#c3d8cc; max-width:640px; margin:0; }
+    .closing .eyebrow { color:var(--mint); }
+    .closing .actions { justify-content:flex-end; flex:0 0 auto; }
+    footer {background:var(--deep);color:#bbcfc3;padding:21px 0;font-size:13px;}
+    .foot {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+    .foot a {color:var(--mint);font-weight:650}
+    @media(max-width:920px){
+      .hero{gap:26px;padding:68px 0}
+      .hero h1{font-size:clamp(44px,6vw,58px)}
+      .intro{font-size:17px}
+      .tech-panel{padding:18px}
+      .projects{grid-template-columns:1fr 1fr}
+      .card:last-child{grid-column:1/-1}
+      .split{grid-template-columns:1fr;gap:20px}
+      .contact{flex-direction:column;align-items:flex-start}
+      .closing .actions{justify-content:flex-start}
+    }
+    @media(max-width:680px){
+      .wrap{width:calc(100% - 32px)}
+      header{padding:15px 0}.brand{font-size:16px}.monogram{width:35px;height:35px;font-size:14px}
+      .nav{gap:10px;align-items:flex-start}.nav-links{justify-content:flex-start;gap:20px;width:100%;font-size:13px}
+      .hero{display:flex;flex-direction:column;align-items:stretch;gap:30px;padding:44px 0 44px}
+      .hero h1{font-size:clamp(43px,12vw,58px)}
+      .hero h1 small{font-size:.68em;line-height:1.18}
+      .tech-panel{padding:19px}
+      .facts{grid-template-columns:1fr;padding:14px 0}
+      .fact,.fact:first-child{padding:12px 0;border:0;border-bottom:1px solid #c9d8ce}
+      .fact:last-child{border:0}
+      main section{padding:52px 0}
+      .feature{grid-template-columns:1fr}
+      .feature-copy{padding:24px 20px}
+      .feature-art{border-left:0;border-top:1px solid var(--line);padding:23px 18px}
+      .projects,.education{grid-template-columns:1fr}
+      .card:last-child{grid-column:auto}
+      .card{padding:22px}
+      .experience,.edu{padding:22px}
+      .skill{padding:15px}
+      .closing{padding:43px 0}
+      .actions{gap:10px}.btn{padding:10px 14px;font-size:14px}
+    }
+    @media(max-width:350px){.nav-links{gap:14px}.skills-grid{grid-template-columns:1fr}.hero h1{font-size:38px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    @media print {
+      body{background:white;color:#000;font-size:11pt}.wrap{width:100%;max-width:none}
+      header,.tech-panel,.feature-art,.closing .actions,.actions,.skip,footer{display:none}
+      .hero,.split,.feature{display:block}.top,.closing{background:white;color:var(--ink)}.hero{padding:16px 0 0}.hero h1{font-size:36pt;color:#172725}
+      .hero h1 small,.top .eyebrow,.closing h2,.closing .eyebrow,.closing p,.intro,.location{color:#172725}
+      .fact-strip{background:white}.facts{padding:12px 0}.fact{border-color:#ddd}
+      main section,.closing{padding:25px 0}.projects,.education{grid-template-columns:1fr 1fr}.card:last-child{grid-column:auto}
+      .feature,.card,.edu,.experience,.skill{break-inside:avoid;box-shadow:none}.card,.feature-copy,.edu{padding:15px}
+      a.text-link{text-decoration:underline}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="top">
+    <header>
+      <nav class="wrap nav" aria-label="Main navigation">
+        <a class="brand" href="#home"><span class="monogram" aria-hidden="true">AS</span><span>Alex Segal<span style="color:var(--mint)">.</span></span></a>
+        <div class="nav-links">
+          <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <div id="home" class="wrap hero">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Open to junior embedded software roles</p>
+        <h1>Alex Segal<span aria-hidden="true">.</span><small>Software engineering meets hardware.</small></h1>
+        <p class="intro">B.Sc. Software Engineering with hands-on experience in civilian avionics test and integration. I’m interested in writing reliable embedded software and practical tools that connect code with real systems.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+          <a class="btn secondary" href="https://github.com/6Sin6">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Karmiel, Israel · Seeking opportunities in northern Israel</p>
+      </div>
+      <aside class="tech-panel" aria-label="Illustrated focus areas">
+        <div class="panel-top"><span>System engineering / focus</span><span aria-hidden="true" class="lights"><span></span><span></span><span></span></span></div>
+        <svg class="diagram" viewBox="0 0 410 264" role="img" aria-labelledby="diagram-title">
+          <title id="diagram-title">Software, system integration, and hardware connected in a general engineering workflow</title>
+          <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#38544a" stroke-width=".65"/></pattern></defs>
+          <rect x="0" y="0" width="410" height="264" rx="12" fill="#102923" stroke="#385a4e"/>
+          <rect x="0" y="0" width="410" height="264" rx="12" fill="url(#grid)" opacity=".52"/>
+          <g stroke="#5eab85" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M126 86H156M254 86H284M205 130v32M205 162h-104v32M205 162h104v32"/>
+            <circle cx="156" cy="86" r="3" fill="#a5e9c8"/><circle cx="254" cy="86" r="3" fill="#a5e9c8"/><circle cx="205" cy="162" r="4" fill="#a5e9c8"/>
+          </g>
+          <g fill="#173a30" stroke="#5eab85" stroke-width="1.3">
+            <rect x="14" y="54" width="112" height="66" rx="10"/><rect x="156" y="42" width="98" height="88" rx="11"/><rect x="284" y="54" width="112" height="66" rx="10"/><rect x="37" y="194" width="128" height="40" rx="8"/><rect x="245" y="194" width="128" height="40" rx="8"/>
+          </g>
+          <g stroke="#b7e8cb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M59 74l-8 8 8 8m23-16 8 8-8 8m-10-19-3 22"/>
+            <rect x="188" y="59" width="34" height="34" rx="4"/><rect x="196" y="67" width="18" height="18" rx="2"/><path d="M196 54v5m9-5v5m9-5v5m-18 34v5m9-5v5m9-5v5m-31-31h5m-5 9h5m-5 9h5m34-18h5m-5 9h5m-5 9h5"/>
+            <rect x="322" y="72" width="37" height="21" rx="4"/><path d="M329 89l7-8 5 4 10-7m-26 19h30"/>
+          </g>
+          <g font-family="ui-monospace,monospace" font-size="10.9" font-weight="700" text-anchor="middle" fill="#e2f6e9">
+            <text x="70" y="107">SOFTWARE</text><text x="205" y="116">EMBEDDED</text><text x="340" y="107">HARDWARE</text><text x="101" y="219">TEST &amp; DEBUG</text><text x="309" y="219">AUTOMATION</text>
+          </g>
+        </svg>
+        <p class="panel-caption">A practical perspective across the software–hardware boundary.</p>
+      </aside>
+    </div>
+  </div>
+  <div class="fact-strip"><div class="wrap facts">
+    <div class="fact"><strong>B.Sc. Software Engineering</strong><span>ORT Braude · 2026</span></div>
+    <div class="fact"><strong>Six years in systems work</strong><span>Civilian avionics test &amp; integration</span></div>
+    <div class="fact"><strong>Hardware foundation</strong><span>Practical Engineer, Electronics &amp; Computers</span></div>
+  </div></div>
+  <main id="main">
+    <section id="projects"><div class="wrap">
+      <p class="eyebrow"><span class="dot"></span>01 / Selected work</p>
+      <h2>Projects that connect ideas to systems.</h2>
+      <p class="section-desc">A selection of portfolio and academic projects, from firmware logic and hardware integration to full-stack and web development.</p>
+      <article class="feature">
+        <div class="feature-copy">
+          <span class="badge"><span class="dot"></span>Featured embedded project</span>
+          <h3>ESP32 Smart Parking</h3>
+          <p>A standalone distance-sensing prototype built around an ESP32, ultrasonic sensor, LEDs and a buzzer. The firmware handles invalid readings, controls feedback by distance and separates core logic for testing.</p>
+          <ul class="checks">
+            <li>Native automated logic tests passed</li>
+            <li>Arduino ESP32 core 3.3.0 build passed</li>
+            <li>Wiring guide and reproducible build instructions</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies"><li>C++</li><li>ESP32</li><li>Arduino</li><li>Sensor I/O</li><li>Unit tests</li></ul>
+          <a class="text-link" href="https://github.com/6Sin6/esp32-smart-parking">View repository <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/6Sin6/esp32-smart-parking/blob/main/TEST-RESULTS.md">Test results <span class="arrow" aria-hidden="true">↗</span></a>
+          <p class="note">Assistant-assisted portfolio implementation of an academic concept. Software tests and compilation are documented; physical hardware bench testing has not been completed.</p>
+        </div>
+        <div class="feature-art">
+          <svg viewBox="0 0 365 252" role="img" aria-labelledby="parking-title">
+            <title id="parking-title">Conceptual diagram showing an ultrasonic sensor feeding an ESP32 that drives LED and buzzer feedback</title>
+            <rect x="1" y="1" width="363" height="250" rx="16" fill="#f9fcf9" stroke="#bad5c5"/>
+            <g stroke="#679c80" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M92 126h25m-6-6 6 6-6 6M241 126h25m-6-6 6 6-6 6"/>
+            </g>
+            <g fill="#d5ecdd" stroke="#94bba2" stroke-width="1.2">
+              <rect x="17" y="92" width="75" height="67" rx="9"/>
+              <rect x="117" y="70" width="124" height="110" rx="12"/>
+              <rect x="144" y="91" width="70" height="68" rx="6" fill="#215b43" stroke="#2e7153"/>
+              <rect x="266" y="92" width="81" height="67" rx="9"/>
+            </g>
+            <g fill="#50755f">
+              <circle cx="40" cy="119" r="11"/><circle cx="69" cy="119" r="11"/>
+            </g>
+            <g fill="#eff9f0"><circle cx="40" cy="119" r="7"/><circle cx="69" cy="119" r="7"/></g>
+            <g stroke="#799f86" stroke-width="1.5">
+              <path d="M134 94h10m-10 10h10m-10 10h10m-10 10h10m-10 10h10m-10 10h10m-10 10h10m70-60h10m-10 10h10m-10 10h10m-10 10h10m-10 10h10m-10 10h10m-10 10h10"/>
+            </g>
+            <g fill="#186945"><circle cx="282" cy="113" r="6"/><circle cx="306" cy="113" r="6" fill="#d5a51d"/><circle cx="331" cy="113" r="6" fill="#b44743"/></g>
+            <path d="M288 138h7l10-9v20l-10-8h-7zm24-7a10 10 0 0 1 0 14m5-18a15 15 0 0 1 0 22" stroke="#4f735e" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+            <g font-family="ui-monospace,monospace" font-weight="700" font-size="11" text-anchor="middle" fill="#275c43">
+              <text x="54" y="146">SENSOR</text><text x="180" y="128" fill="#e6f5e7" font-size="14">ESP32</text><text x="307" y="174">FEEDBACK</text>
+            </g>
+            <g font-family="system-ui,sans-serif" font-weight="650" font-size="12" text-anchor="middle" fill="#456456">
+              <text x="182.5" y="30">SYSTEM FLOW</text><text x="54" y="204">Measure</text><text x="180" y="204">Validate</text><text x="306" y="204">Respond</text>
+            </g>
+            <path d="M36 215h293" stroke="#d2e0d5" stroke-width="1"/>
+          </svg>
+          <p>Distance sensing → firmware logic → feedback</p>
+        </div>
+      </article>
+      <div class="projects">
+        <article class="card">
+          <div class="card-number"><span>02 / TEAM CAPSTONE</span><span class="project-icon" aria-hidden="true">▤</span></div>
+          <h3>CartGenie</h3>
+          <p>A team-developed mobile application for scanning grocery products and exploring personalized shopping information. I focused on frontend development.</p>
+          <p class="role">My contribution · Mobile frontend</p>
+          <ul class="tags" aria-label="Technologies"><li>React Native</li><li>Expo</li><li>TypeScript</li></ul>
+          <a class="text-link" href="https://github.com/CoderxX22/CartGenie">View repository <span class="arrow" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card">
+          <div class="card-number"><span>03 / ACADEMIC</span><span class="project-icon" aria-hidden="true">&lt;/&gt;</span></div>
+          <h3>GoNature</h3>
+          <p>Academic Java client–server application showcasing socket-based communication, a graphical interface and database-backed application structure.</p>
+          <ul class="tags" aria-label="Technologies"><li>Java</li><li>JavaFX</li><li>OCSF</li><li>MySQL / JDBC</li></ul>
+          <a class="text-link" href="https://github.com/6Sin6/GoNature">View repository <span class="arrow" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card">
+          <div class="card-number"><span>04 / ACADEMIC</span><span class="project-icon" aria-hidden="true">⌘</span></div>
+          <h3>OnlineQuiz</h3>
+          <p>A student web-development project exploring lightweight front-end application development using JavaScript and modern component-based tools.</p>
+          <ul class="tags" aria-label="Technologies"><li>Preact</li><li>JavaScript</li><li>Tailwind CSS</li></ul>
+          <a class="text-link" href="https://github.com/6Sin6/OnlineQuiz">View repository <span class="arrow" aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div></section>
+    <section id="experience"><div class="wrap split">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>02 / Experience</p>
+        <h2>Hands-on systems perspective.</h2>
+        <p class="section-desc">My software engineering degree builds on practical work in electronics, system integration and testing.</p>
+        <article class="experience">
+          <span class="date">2020–Present · Civilian avionics projects</span>
+          <h3>Test &amp; Integration Technician</h3>
+          <p>Elbit Systems projects, northern Israel. Experience with civilian avionics testing, system-level fault isolation and working across hardware and software interfaces.</p>
+          <ul>
+            <li>Developed C/Bash automation for repetitive connectivity checks.</li>
+            <li>Standardized test-station layouts to make tools and resources easier to find.</li>
+            <li>Contributed to practical process improvements and adoption of AI tools.</li>
+          </ul>
+        </article>
+      </div>
+      <div id="skills">
+        <p class="eyebrow"><span class="dot"></span>03 / Technical toolbox</p>
+        <h2>What I work with.</h2>
+        <div class="skills-grid">
+          <article class="skill"><h3>Programming</h3><p>C, C++, Java, Python, Bash</p></article>
+          <article class="skill"><h3>Embedded</h3><p>ESP32, Arduino, FPGA / VHDL coursework</p></article>
+          <article class="skill"><h3>System testing</h3><p>Fault isolation, automation, hardware–software integration</p></article>
+          <article class="skill"><h3>Tools &amp; platforms</h3><p>Git, GitHub, Linux, Windows</p></article>
+          <article class="skill"><h3>Application development</h3><p>React Native, Expo, TypeScript, JavaFX</p></article>
+          <article class="skill"><h3>Engineering interests</h3><p>Reliable firmware, device interfaces, test tooling</p></article>
+        </div>
+      </div>
+    </div></section>
+    <section id="education"><div class="wrap">
+      <p class="eyebrow"><span class="dot"></span>04 / Education</p>
+      <h2>Software and electronics.</h2>
+      <div class="education">
+        <article class="edu"><span class="date">Completed 2026</span><h3>B.Sc. in Software Engineering</h3><p>ORT Braude College</p></article>
+        <article class="edu"><span class="date">2014–2016</span><h3>Practical Engineer, Electronics &amp; Computers</h3><p>ORT Hermelin College</p></article>
+      </div>
+    </div></section>
+  </main>
+  <section id="contact" class="closing"><div class="wrap contact">
+    <div><p class="eyebrow"><span class="dot"></span>05 / Let's connect</p><h2>Let's talk engineering.</h2><p>I’m looking for junior embedded software engineering opportunities in northern Israel, where I can bring a practical systems perspective, grow as a developer and contribute to a strong engineering team.</p></div>
+    <div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/alex-segal-7b2087184/">LinkedIn <span aria-hidden="true">↗</span></a><a class="btn secondary" href="https://github.com/6Sin6">GitHub <span aria-hidden="true">↗</span></a></div>
+  </div></section>
+  <footer><div class="wrap foot"><span>Alex Segal · Engineering portfolio</span><a href="#home">Back to top ↑</a></div></footer>
+</body>
+</html>
+
